@@ -16,11 +16,9 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { useLoginMutation } from "@/redux/services/authApi";
-import { useDispatch } from "react-redux";
-import { useRouter } from "next/navigation";
-import { setUser } from "@/redux/features/auth/authSlice";
-import toast from "react-hot-toast";
+// import { useRouter } from "next/navigation";
+
+// import toast from "react-hot-toast";
 import Link from "next/link";
 
 export function LoginForm({
@@ -28,30 +26,30 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const [formData, setFormData] = useState({ email: "", password: "" });
-  const [login, { isLoading }] = useLoginMutation();
-  const dispatch = useDispatch();
-  const router = useRouter();
+  // const [login, { isLoading }] = useLoginMutation();
+  // const dispatch = useDispatch();
+  // const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const res = await login(formData).unwrap();
-      if (res.success && res.user) {
-        dispatch(setUser(res.user));
-        toast.success("Login successful!");
-        router.replace(
-          res?.user?.role === "admin" ? "/dashboard/admin" : "/dashboard/user"
-        );
-      }
-    } catch (error: unknown) {
-      const err = error as { data?: { message?: string } };
-      toast.error(err?.data?.message || "Login failed!");
-    }
-  };
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   try {
+  //     const res = await login(formData).unwrap();
+  //     if (res.success && res.user) {
+  //       dispatch(setUser(res.user));
+  //       toast.success("Login successful!");
+  //       router.replace(
+  //         res?.user?.role === "admin" ? "/dashboard/admin" : "/dashboard/user"
+  //       );
+  //     }
+  //   } catch (error: unknown) {
+  //     const err = error as { data?: { message?: string } };
+  //     toast.error(err?.data?.message || "Login failed!");
+  //   }
+  // };
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -63,7 +61,9 @@ export function LoginForm({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit}>
+          <form
+          // onSubmit={handleSubmit}
+          >
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="email">Email</FieldLabel>
@@ -99,11 +99,11 @@ export function LoginForm({
               <Field>
                 <Button
                   type="submit"
-                  disabled={isLoading}
+                  // disabled={isLoading}
                   className="cursor-pointer"
                 >
                   {" "}
-                  {isLoading ? "Logging in..." : "Login"}
+                  {/* {isLoading ? "Logging in..." : "Login"} */}
                 </Button>
                 <Button variant="outline" type="button">
                   Login with Google

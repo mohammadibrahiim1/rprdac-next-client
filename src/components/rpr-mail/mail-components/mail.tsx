@@ -20,12 +20,8 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 
-import { useDispatch, useSelector } from "react-redux";
-import { RootState, appDispatch } from "@/redux/store/store";
-import { setSelectedMail } from "@/redux/features/mail/mailSlice";
 import { MailList } from "./mail-list";
 import { type Mail } from "../data";
-// import { useGetMailsQuery } from "@/redux/services/mailsApi";
 
 interface MailProps {
   accounts?: {
@@ -47,23 +43,23 @@ export function Mail({
 }: MailProps) {
   const [isCollapsed, setIsCollapsed] = React.useState(defaultCollapsed);
   const isMobile = useIsMobile();
-  const dispatch: appDispatch = useDispatch();
+  // const dispatch: appDispatch = useDispatch();
   const [tab, setTab] = React.useState("all");
 
   console.log(mails);
 
   // Redux selected mail
-  const selectedMail = useSelector(
-    (state: RootState) => state.mail.selectedMail
-  );
+  // const selectedMail = useSelector(
+  //   (state: RootState) => state.mail.selectedMail
+  // );
 
   // RTK Query fetch mails
   // const { data: mails = [] } = useGetMailsQuery();
 
   // select mail handler
-  const handleSelectMail = (mail: Mail) => {
-    dispatch(setSelectedMail(mail));
-  };
+  // const handleSelectMail = (mail: Mail) => {
+  //   dispatch(setSelectedMail(mail));
+  // };
 
   return (
     <TooltipProvider delayDuration={0}>
@@ -71,7 +67,7 @@ export function Mail({
         direction="horizontal"
         onLayout={(sizes: number[]) => {
           document.cookie = `react-resizable-panels:layout:mail=${JSON.stringify(
-            sizes
+            sizes,
           )}`;
         }}
         className="items-stretch"
@@ -94,7 +90,7 @@ export function Mail({
           }}
           className={cn(
             isCollapsed &&
-              "min-w-[50px] transition-all duration-300 ease-in-out"
+              "min-w-[50px] transition-all duration-300 ease-in-out",
           )}
         >
           <NavDesktop isCollapsed={isCollapsed} />
@@ -138,7 +134,7 @@ export function Mail({
                     ? mails
                     : mails.filter((item) => item.read === (tab === "read"))
                 }
-                onSelectMail={handleSelectMail}
+                // onSelectMail={handleSelectMail}
                 selectedMail={null}
               />
             </div>
@@ -159,7 +155,7 @@ export function Mail({
             />
           ) : (
             <MailDisplay
-              mail={mails?.find((item) => item.id === selectedMail?.id) || null}
+            // mail={mails?.find((item) => item.id === selectedMail?.id) || null}
             />
           )}
           {/* {isMobile ? (
