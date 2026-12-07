@@ -1,14 +1,29 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Default UI, Heading, Sub-heading & Footer: English -> Inter, Bangla -> Hind Siliguri */
+  --font-sans:
+    var(--font-inter), var(--font-hind-siliguri), -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+
+  /* Explicit English / Hind Siliguri / Noto Serif Bengali font tokens */
+  --font-en:
+    var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-ui:
+    var(--font-inter), var(--font-hind-siliguri), -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-doc:
+    var(--font-inter), var(--font-noto-serif-bengali),
+    var(--font-hind-siliguri), Georgia, serif;
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -120,4 +135,16 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.font-en {
+  font-family: var(--font-en);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-doc {
+  font-family: var(--font-doc);
 }

@@ -10,6 +10,16 @@
 !.yarn/releases
 !.yarn/versions
 
+
+#gitignore
+.env
+.env.*
+!.env.example
+.next/
+out/
+node_modules/
+coverage/
+
 # testing
 /coverage
 

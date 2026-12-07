@@ -1,6 +1,6 @@
-import Footer from "@/components/footer";
-import Nav from "@/components/shared/Nav";
-import { ReactNode } from "react";
+import Footer from '@/components/layout/footer';
+import Nav from '@/components/layout/nav';
+import { ReactNode } from 'react';
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -10,7 +10,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
   return (
     <>
       <Nav />
-      {children}
+      <div className="pt-25 sm:pt-27">{children}</div>
       <Footer />
     </>
   );
